@@ -1,0 +1,172 @@
+EMPLOYEE MANAGEMENT SYSTEM - UML CLASS DIAGRAM
+==================================================
+
+Abstract Class: Employee
+------------------------
+Attributes:
+- protected String employeeId
+- protected String firstName
+- protected String lastName
+- protected String email
+- protected String phoneNumber
+- protected String department
+- protected Date hireDate
+- protected double baseSalary
+- protected int performanceRating
+
+Methods:
++ Employee(String id, String firstName, String lastName, String email, String phoneNumber, String department, double baseSalary)
++ abstract double calculateSalary()
++ abstract String getEmployeeType()
++ + String getEmployeeId()
++ + String getFullName()
++ + String getEmail()
++ + String getPhoneNumber()
++ + String getDepartment()
++ + Date getHireDate()
++ + double getBaseSalary()
++ + int getPerformanceRating()
++ + void setPerformanceRating(int rating)
++ + void updatePersonalDetails(String email, String phoneNumber)
++ + String toString()
+
+Concrete Classes:
+-----------------
+
+1. Manager extends Employee
+Attributes:
+- private int teamSize
+- private double managementBonus
+
+Methods:
++ Manager(String id, String firstName, String lastName, String email, String phoneNumber, String department, double baseSalary, int teamSize)
++ double calculateSalary() [Override]
++ String getEmployeeType() [Override]
++ int getTeamSize()
++ void setTeamSize(int teamSize)
++ double getManagementBonus()
++ void setManagementBonus(double bonus)
+
+2. Regular extends Employee
+Attributes:
+- private int yearsOfExperience
+- private double experienceBonus
+
+Methods:
++ Regular(String id, String firstName, String lastName, String email, String phoneNumber, String department, double baseSalary, int yearsOfExperience)
++ double calculateSalary() [Override]
++ String getEmployeeType() [Override]
++ int getYearsOfExperience()
++ void setYearsOfExperience(int years)
++ double getExperienceBonus()
++ void setExperienceBonus(double bonus)
+
+3. Intern extends Employee
+Attributes:
+- private String university
+- private Date internshipEndDate
+- private double stipend
+
+Methods:
++ Intern(String id, String firstName, String lastName, String email, String phoneNumber, String department, String university, Date internshipEndDate)
++ double calculateSalary() [Override]
++ String getEmployeeType() [Override]
++ String getUniversity()
++ Date getInternshipEndDate()
++ void setInternshipEndDate(Date endDate)
++ double getStipend()
+
+Supporting Classes:
+------------------
+
+1. Performance
+Attributes:
+- private String employeeId
+- private int month
+- private int year
+- private int rating
+- private String comments
+- private String status (EXCELLENT, GOOD, AVERAGE, POOR)
+
+Methods:
++ Performance(String employeeId, int month, int year, int rating, String comments)
++ String getEmployeeId()
++ int getMonth()
++ int getYear()
++ int getRating()
++ String getComments()
++ String getStatus()
++ void setRating(int rating)
++ void setComments(String comments)
++ void setStatus(String status)
+
+2. SalaryRecord
+Attributes:
+- private String employeeId
+- private int month
+- private int year
+- private double baseSalary
+- private double bonus
+- private double fine
+- private double finalSalary
+- private String status
+
+Methods:
++ SalaryRecord(String employeeId, int month, int year, double baseSalary, double bonus, double fine)
++ String getEmployeeId()
++ int getMonth()
++ int getYear()
++ double getBaseSalary()
++ double getBonus()
++ double getFine()
++ double getFinalSalary()
++ String getStatus()
++ void setBonus(double bonus)
++ void setFine(double fine)
++ void calculateFinalSalary()
+
+3. EmployeeManagementSystem
+Attributes:
+- private List<Employee> employees
+- private List<Performance> performances
+- private List<SalaryRecord> salaryRecords
+- private String dataFilePath
+
+Methods:
++ EmployeeManagementSystem(String dataFilePath)
++ void loadEmployeesFromFile()
++ void saveEmployeesToFile()
++ void addEmployee(Employee employee)
++ Employee findEmployeeById(String id)
++ List<Employee> findEmployeesByName(String name)
++ List<Employee> findEmployeesByPerformance(int rating)
++ void updateEmployee(Employee employee)
++ void deleteEmployee(String id)
++ void addPerformanceRecord(Performance performance)
++ void addSalaryRecord(SalaryRecord salaryRecord)
++ void issueWarningLetter(String employeeId)
++ void issueAppreciationLetter(String employeeId)
++ void awardBonus(String employeeId, double amount)
++ void applyFine(String employeeId, double amount)
+
+4. EMSUserInterface
+Methods:
++ void displayMainMenu()
++ void loadRecords()
++ void addNewEmployee()
++ void updateEmployeeInfo()
++ void deleteEmployee()
++ void queryEmployeeDetails()
++ void exitSystem()
++ void displayEmployeeDetails(Employee employee)
++ void displayPerformanceDetails(String employeeId)
++ void displaySalaryDetails(String employeeId)
+
+Relationships:
+--------------
+- Employee (abstract) ←-- Manager, Regular, Intern
+- EmployeeManagementSystem --* Employee (1 to many)
+- EmployeeManagementSystem --* Performance (1 to many)
+- EmployeeManagementSystem --* SalaryRecord (1 to many)
+- Performance --> Employee (employeeId reference)
+- SalaryRecord --> Employee (employeeId reference)
