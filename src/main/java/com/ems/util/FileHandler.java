@@ -296,4 +296,43 @@ public class FileHandler {
             }
         }
     }
+    
+    /**
+     * Save performance records to default file
+     * @param performances list of performance records
+     * @throws IOException if file cannot be written
+     */
+    public void savePerformanceRecords(List<Performance> performances) throws IOException {
+        savePerformanceToFile(performances, "data/performance_records.csv");
+    }
+    
+    /**
+     * Save salary records to default file
+     * @param salaryRecords list of salary records
+     * @throws IOException if file cannot be written
+     */
+    public void saveSalaryRecords(List<SalaryRecord> salaryRecords) throws IOException {
+        saveSalaryToFile(salaryRecords, "data/salary_records.csv");
+    }
+    
+    /**
+     * Save salary records to CSV file
+     * @param salaryRecords list of salary records
+     * @param filePath path to save the CSV file
+     * @throws IOException if file cannot be written
+     */
+    public static void saveSalaryToFile(List<SalaryRecord> salaryRecords, String filePath) throws IOException {
+        try (PrintWriter writer = new PrintWriter(new FileWriter(filePath))) {
+            writer.println("EmployeeID,Month,Year,BaseSalary,Bonus,Fine");
+            
+            for (SalaryRecord record : salaryRecords) {
+                writer.println(record.getEmployeeId() + CSV_SEPARATOR +
+                             record.getMonth() + CSV_SEPARATOR +
+                             record.getYear() + CSV_SEPARATOR +
+                             record.getBaseSalary() + CSV_SEPARATOR +
+                             record.getBonus() + CSV_SEPARATOR +
+                             record.getFine());
+            }
+        }
+    }
 }

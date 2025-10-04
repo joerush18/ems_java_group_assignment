@@ -27,9 +27,15 @@ public class EMSUserInterface {
      * Main menu loop
      */
     public void start() {
-        System.out.println("==========================================");
-        System.out.println("    Employee Management System (EMS)");
-        System.out.println("==========================================");
+        System.out.println("\n" + "=".repeat(60));
+        System.out.println("    📝 EMPLOYEE MANAGEMENT SYSTEM");
+        System.out.println("=".repeat(60));
+        System.out.println();
+        System.out.println("Welcome to the Employee Management System!");
+        System.out.println("This interface provides all functionality through command-line menus.");
+        System.out.println();
+        System.out.println("💡 TIP: Start by loading existing records (Option 1) to see current data.");
+        System.out.println();
         
         boolean running = true;
         while (running) {
@@ -58,10 +64,11 @@ public class EMSUserInterface {
                         running = false;
                         break;
                     default:
-                        System.out.println("Invalid option. Please try again.");
+                        System.out.println("\n❌ Invalid option. Please try again.");
+                        System.out.println("Valid options are: 1, 2, 3, 4, 5, or 6");
                 }
             } catch (Exception e) {
-                System.err.println("An error occurred: " + e.getMessage());
+                System.err.println("\n❌ An error occurred: " + e.getMessage());
                 System.out.println("Please try again.");
             }
         }
@@ -71,39 +78,65 @@ public class EMSUserInterface {
      * Display the main menu
      */
     private void displayMainMenu() {
-        System.out.println("\n===== Employee Management System =====");
-        System.out.println("1. Load records from file to access latest records");
-        System.out.println("2. Add new employees and save to file");
-        System.out.println("3. Update Employee Information and save to file");
-        System.out.println("4. Delete Employee and save to file");
-        System.out.println("5. Load file to View / query employee details");
-        System.out.println("6. Exit");
-        System.out.println("=====================================");
+        System.out.println("\n" + "─".repeat(50));
+        System.out.println("    📋 MAIN MENU");
+        System.out.println("─".repeat(50));
+        System.out.println();
+        System.out.println("1. 📂 Load records from file");
+        System.out.println("   └─ Access latest employee data");
+        System.out.println();
+        System.out.println("2. ➕ Add new employees");
+        System.out.println("   └─ Create and save new employee records");
+        System.out.println();
+        System.out.println("3. ✏️  Update employee information");
+        System.out.println("   └─ Modify existing employee details");
+        System.out.println();
+        System.out.println("4. 🗑️  Delete employee");
+        System.out.println("   └─ Remove employee from system");
+        System.out.println();
+        System.out.println("5. 🔍 Query employee details");
+        System.out.println("   └─ Search and view employee information");
+        System.out.println();
+        System.out.println("6. 🚪 Exit system");
+        System.out.println("   └─ Save data and close application");
+        System.out.println();
+        System.out.println("─".repeat(50));
     }
     
     /**
      * Load records from file
      */
     private void loadRecords() {
-        System.out.println("\n--- Loading Employee Records ---");
+        System.out.println("\n" + "─".repeat(40));
+        System.out.println("    📂 LOADING EMPLOYEE RECORDS");
+        System.out.println("─".repeat(40));
+        System.out.println();
+        
+        System.out.println("🔄 Loading data from file...");
         ems.loadEmployeesFromFile();
         
         // Display system statistics
         Map<String, Object> stats = ems.getSystemStatistics();
-        System.out.println("\nSystem Statistics:");
-        System.out.println("Total Employees: " + stats.get("Total Employees"));
-        System.out.println("Total Performance Records: " + stats.get("Total Performance Records"));
-        System.out.println("Total Salary Records: " + stats.get("Total Salary Records"));
+        System.out.println("\n📊 SYSTEM STATISTICS:");
+        System.out.println("─".repeat(25));
+        System.out.println("👥 Total Employees: " + stats.get("Total Employees"));
+        System.out.println("📈 Performance Records: " + stats.get("Total Performance Records"));
+        System.out.println("💰 Salary Records: " + stats.get("Total Salary Records"));
         
         @SuppressWarnings("unchecked")
         Map<String, Integer> employeeTypes = (Map<String, Integer>) stats.get("Employee Type Distribution");
-        if (employeeTypes != null) {
-            System.out.println("\nEmployee Type Distribution:");
-            employeeTypes.forEach((type, count) ->
-                System.out.println("  " + type + ": " + count));
+        if (employeeTypes != null && !employeeTypes.isEmpty()) {
+            System.out.println("\n📋 EMPLOYEE TYPE DISTRIBUTION:");
+            System.out.println("─".repeat(30));
+            employeeTypes.forEach((type, count) -> {
+                String icon = type.equals("Manager") ? "👔" : 
+                             type.equals("Regular") ? "👤" : "🎓";
+                System.out.println(icon + " " + type + ": " + count);
+            });
         }
         
-        System.out.println("\nRecords loaded successfully!");
+        System.out.println("\n✅ Records loaded successfully!");
+        System.out.println("💡 You can now use other menu options to manage employees.");
     }
     
     /**
@@ -434,16 +467,26 @@ public class EMSUserInterface {
      * Exit system
      */
     private void exitSystem() {
-        System.out.println("\n--- Exiting System ---");
+        System.out.println("\n" + "─".repeat(50));
+        System.out.println("    🚪 EXITING SYSTEM");
+        System.out.println("─".repeat(50));
+        System.out.println();
         
-        // Process any pending requests
+        System.out.println("🔄 Processing pending requests...");
         ems.processEmployeeRequests();
         
-        // Save all data
+        System.out.println("💾 Saving all data to file...");
         ems.saveEmployeesToFile();
         
-        System.out.println("All data saved successfully.");
-        System.out.println("Thank you for using the Employee Management System!");
+        System.out.println("\n✅ All data saved successfully!");
+        System.out.println();
+        System.out.println("👋 Thank you for using the Employee Management System!");
+        System.out.println("📝 Command Line Interface - Session Complete");
+        System.out.println();
+        System.out.println("=".repeat(50));
+        System.out.println("    GOODBYE! 👋");
+        System.out.println("=".repeat(50));
+        
         scanner.close();
     }
     

@@ -1,4 +1,4 @@
 EmployeeType,EmployeeID,FirstName,LastName,Email,PhoneNumber,Department,BaseSalary,PerformanceRating,AdditionalInfo1,AdditionalInfo2
 Manager,TEST001,Test,Manager,test.manager@company.com,555-0001,Engineering,75000.0,2,10,5000.0
 Regular,TEST002,Test,Regular,test.regular@company.com,555-0002,Marketing,55000.0,5,5,5500.0
-Intern,TEST003,Test,Intern,test.intern@company.com,555-0003,Engineering,0.0,3,Test University,2025-09-06,2500.0
+Intern,TEST003,Test,Intern,test.intern@company.com,555-0003,Engineering,0.0,3,Test University,2025-09-15,2500.0

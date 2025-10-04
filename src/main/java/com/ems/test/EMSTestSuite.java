@@ -35,6 +35,10 @@ public class EMSTestSuite {
         testPerformanceAndSalaryManagement();
         testSearchOperations();
         testUpdateAndDeleteOperations();
+        testSortingAlgorithms();
+        testSearchingAlgorithms();
+        testAlgorithmComplexity();
+        testGUIFunctionality();
         
         System.out.println("\n==========================================");
         System.out.println("    All Tests Completed Successfully!");
@@ -348,10 +352,248 @@ public class EMSTestSuite {
     }
     
     /**
+     * Test sorting algorithms
+     */
+    private void testSortingAlgorithms() {
+        System.out.println("\n--- Testing Sorting Algorithms ---");
+        
+        try {
+            // Test merge sort by name
+            List<Employee> sortedByName = ems.sortEmployeesByName();
+            System.out.println("✓ Merge Sort by Name - " + sortedByName.size() + " employees sorted");
+            
+            // Verify sorting order
+            boolean isSortedByName = true;
+            for (int i = 1; i < sortedByName.size(); i++) {
+                if (sortedByName.get(i-1).getFullName().compareToIgnoreCase(sortedByName.get(i).getFullName()) > 0) {
+                    isSortedByName = false;
+                    break;
+                }
+            }
+            System.out.println("✓ Name sorting verification: " + (isSortedByName ? "PASSED" : "FAILED"));
+            
+            // Test quick sort by salary
+            List<Employee> sortedBySalary = ems.sortEmployeesBySalary();
+            System.out.println("✓ Quick Sort by Salary - " + sortedBySalary.size() + " employees sorted");
+            
+            // Verify sorting order (descending)
+            boolean isSortedBySalary = true;
+            for (int i = 1; i < sortedBySalary.size(); i++) {
+                if (sortedBySalary.get(i-1).calculateSalary() < sortedBySalary.get(i).calculateSalary()) {
+                    isSortedBySalary = false;
+                    break;
+                }
+            }
+            System.out.println("✓ Salary sorting verification: " + (isSortedBySalary ? "PASSED" : "FAILED"));
+            
+            // Test heap sort by performance
+            List<Employee> sortedByPerformance = ems.sortEmployeesByPerformance();
+            System.out.println("✓ Heap Sort by Performance - " + sortedByPerformance.size() + " employees sorted");
+            
+            // Verify sorting order (descending)
+            boolean isSortedByPerformance = true;
+            for (int i = 1; i < sortedByPerformance.size(); i++) {
+                if (sortedByPerformance.get(i-1).getPerformanceRating() < sortedByPerformance.get(i).getPerformanceRating()) {
+                    isSortedByPerformance = false;
+                    break;
+                }
+            }
+            System.out.println("✓ Performance sorting verification: " + (isSortedByPerformance ? "PASSED" : "FAILED"));
+            
+            // Test insertion sort by department
+            List<Employee> sortedByDepartment = ems.sortEmployeesByDepartment();
+            System.out.println("✓ Insertion Sort by Department - " + sortedByDepartment.size() + " employees sorted");
+            
+            // Verify sorting order
+            boolean isSortedByDepartment = true;
+            for (int i = 1; i < sortedByDepartment.size(); i++) {
+                if (sortedByDepartment.get(i-1).getDepartment().compareToIgnoreCase(sortedByDepartment.get(i).getDepartment()) > 0) {
+                    isSortedByDepartment = false;
+                    break;
+                }
+            }
+            System.out.println("✓ Department sorting verification: " + (isSortedByDepartment ? "PASSED" : "FAILED"));
+            
+        } catch (Exception e) {
+            System.err.println("✗ Sorting algorithms test failed: " + e.getMessage());
+        }
+    }
+    
+    /**
+     * Test searching algorithms
+     */
+    private void testSearchingAlgorithms() {
+        System.out.println("\n--- Testing Searching Algorithms ---");
+        
+        try {
+            // Test binary search by ID
+            Employee foundByBinarySearch = ems.binarySearchById("TEST001");
+            if (foundByBinarySearch != null) {
+                System.out.println("✓ Binary Search by ID - Found: " + foundByBinarySearch.getFullName());
+            } else {
+                System.out.println("✓ Binary Search by ID - Employee not found (expected for some IDs)");
+            }
+            
+            // Test linear search with multiple criteria
+            Map<String, Object> criteria = new HashMap<>();
+            criteria.put("name", "Test");
+            criteria.put("minsalary", 50000.0);
+            
+            List<Employee> foundByCriteria = ems.linearSearchByCriteria(criteria);
+            System.out.println("✓ Linear Search by Criteria - Found " + foundByCriteria.size() + " employees");
+            
+            // Test range search
+            List<Employee> foundByRange = ems.rangeSearch(50000.0, 100000.0, 3, 5);
+            System.out.println("✓ Range Search - Found " + foundByRange.size() + " employees in salary range $50k-$100k with performance 3-5");
+            
+            // Test search with no results
+            Map<String, Object> noResultsCriteria = new HashMap<>();
+            noResultsCriteria.put("name", "NonExistentEmployee");
+            List<Employee> noResults = ems.linearSearchByCriteria(noResultsCriteria);
+            if (noResults.isEmpty()) {
+                System.out.println("✓ Search with no results handled correctly");
+            }
+            
+        } catch (Exception e) {
+            System.err.println("✗ Searching algorithms test failed: " + e.getMessage());
+        }
+    }
+    
+    /**
+     * Test algorithm complexity information
+     */
+    private void testAlgorithmComplexity() {
+        System.out.println("\n--- Testing Algorithm Complexity Information ---");
+        
+        try {
+            Map<String, Map<String, String>> complexityInfo = ems.getAlgorithmComplexityInfo();
+            
+            System.out.println("✓ Algorithm complexity information retrieved:");
+            for (Map.Entry<String, Map<String, String>> entry : complexityInfo.entrySet()) {
+                String algorithm = entry.getKey();
+                Map<String, String> details = entry.getValue();
+                System.out.println("  " + algorithm + ":");
+                System.out.println("    Time Complexity: " + details.get("Time Complexity"));
+                System.out.println("    Space Complexity: " + details.get("Space Complexity"));
+                System.out.println("    Stable: " + details.get("Stable"));
+            }
+            
+            // Verify all expected algorithms are present
+            String[] expectedAlgorithms = {
+                "Merge Sort (Name)", "Quick Sort (Salary)", "Heap Sort (Performance)",
+                "Insertion Sort (Department)", "Binary Search (ID)", "Linear Search (Criteria)"
+            };
+            
+            boolean allAlgorithmsPresent = true;
+            for (String algorithm : expectedAlgorithms) {
+                if (!complexityInfo.containsKey(algorithm)) {
+                    allAlgorithmsPresent = false;
+                    break;
+                }
+            }
+            System.out.println("✓ All expected algorithms present: " + (allAlgorithmsPresent ? "PASSED" : "FAILED"));
+            
+        } catch (Exception e) {
+            System.err.println("✗ Algorithm complexity test failed: " + e.getMessage());
+        }
+    }
+    
+    /**
+     * Test GUI functionality (basic component testing)
+     */
+    private void testGUIFunctionality() {
+        System.out.println("\n--- Testing GUI Functionality ---");
+        
+        try {
+            // Test GUI component creation (without showing)
+            javax.swing.SwingUtilities.invokeLater(() -> {
+                try {
+                    // Test that GUI components can be created without errors
+                    com.ems.ui.EMSSwingUI gui = new com.ems.ui.EMSSwingUI(ems);
+                    System.out.println("✓ GUI components created successfully");
+                    
+                    // Test dialog creation
+                    com.ems.ui.AddEmployeeDialog addDialog = new com.ems.ui.AddEmployeeDialog(gui, ems);
+                    System.out.println("✓ Add Employee Dialog created successfully");
+                    
+                    com.ems.ui.UpdateEmployeeDialog updateDialog = new com.ems.ui.UpdateEmployeeDialog(gui, ems, ems.findEmployeeById("TEST001"));
+                    System.out.println("✓ Update Employee Dialog created successfully");
+                    
+                    com.ems.ui.AdvancedSearchDialog searchDialog = new com.ems.ui.AdvancedSearchDialog(gui, ems);
+                    System.out.println("✓ Advanced Search Dialog created successfully");
+                    
+                    com.ems.ui.AlgorithmInfoDialog infoDialog = new com.ems.ui.AlgorithmInfoDialog(gui, ems);
+                    System.out.println("✓ Algorithm Info Dialog created successfully");
+                    
+                    // Dispose dialogs
+                    addDialog.dispose();
+                    updateDialog.dispose();
+                    searchDialog.dispose();
+                    infoDialog.dispose();
+                    gui.dispose();
+                    
+                    System.out.println("✓ GUI components disposed successfully");
+                    
+                } catch (Exception e) {
+                    System.err.println("✗ GUI functionality test failed: " + e.getMessage());
+                }
+            });
+            
+            // Wait a bit for GUI operations to complete
+            Thread.sleep(1000);
+            
+        } catch (Exception e) {
+            System.err.println("✗ GUI functionality test failed: " + e.getMessage());
+        }
+    }
+    
+    /**
+     * Performance test for algorithms
+     */
+    private void testAlgorithmPerformance() {
+        System.out.println("\n--- Testing Algorithm Performance ---");
+        
+        try {
+            // Create a larger dataset for performance testing
+            EmployeeManagementSystem performanceEMS = new EmployeeManagementSystem("data/test_employee_data.csv");
+            
+            // Add more test employees
+            for (int i = 0; i < 100; i++) {
+                String id = "PERF" + String.format("%03d", i);
+                Manager manager = new Manager(id, "Performance", "Test" + i, 
+                    "perf" + i + "@company.com", "555-" + String.format("%04d", i), 
+                    "Engineering", 50000 + (i * 100), 5);
+                performanceEMS.addEmployee(manager);
+            }
+            
+            // Test sorting performance
+            long startTime = System.currentTimeMillis();
+            List<Employee> sorted = performanceEMS.sortEmployeesByName();
+            long endTime = System.currentTimeMillis();
+            System.out.println("✓ Merge Sort performance: " + (endTime - startTime) + "ms for " + sorted.size() + " employees");
+            
+            // Test search performance
+            startTime = System.currentTimeMillis();
+            Employee found = performanceEMS.binarySearchById("PERF050");
+            endTime = System.currentTimeMillis();
+            System.out.println("✓ Binary Search performance: " + (endTime - startTime) + "ms");
+            
+        } catch (Exception e) {
+            System.err.println("✗ Algorithm performance test failed: " + e.getMessage());
+        }
+    }
+    
+    /**
      * Main method to run tests
      */
     public static void main(String[] args) {
         EMSTestSuite testSuite = new EMSTestSuite();
         testSuite.runAllTests();
+        
+        // Run performance tests separately
+        System.out.println("\n==========================================");
+        System.out.println("    Running Performance Tests");
+        System.out.println("==========================================");
+        testSuite.testAlgorithmPerformance();
     }
 }

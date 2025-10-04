@@ -4,7 +4,7 @@
 
 echo "=========================================="
 echo "    Employee Management System (EMS)"
-echo "    Text-based UI"
+echo "    Enhanced with GUI & Command Line"
 echo "=========================================="
 
 # Create output directory if it doesn't exist
@@ -18,7 +18,7 @@ if [ $? -eq 0 ]; then
     echo "✓ Compilation successful!"
     echo ""
     echo "Choose an option:"
-    echo "1. Run application (Text-based UI)"
+    echo "1. Run application (Choose Interface)"
     echo "2. Run test suite"
     echo "3. Exit"
     echo ""
@@ -26,7 +26,8 @@ if [ $? -eq 0 ]; then
     
     case $choice in
         1)
-            echo "Starting Employee Management System (Text-based UI)..."
+            echo "Starting Employee Management System..."
+            echo "You will be prompted to choose your preferred interface."
             java -cp out com.ems.EMSApplication
             ;;
         2)
